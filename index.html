@@ -211,6 +211,7 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
 .ig-sub{margin:2px 0 0;color:var(--warm-grey)}
 .ig-cta .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:.95rem}
 .ig-cta svg{width:20px;height:20px}
+html:has(.lightbox[open]){overflow:hidden} /* lock page scroll while a photo is open */
 .lightbox{border:0;padding:0;background:none;color:var(--white);width:min(92vw,900px);max-width:none;overflow:visible}
 .lightbox::backdrop{background:rgba(20,16,15,.88);backdrop-filter:blur(4px)}
 .lightbox[open]{animation:lbIn .35s cubic-bezier(.2,.7,.2,1)}
