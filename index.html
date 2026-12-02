@@ -97,7 +97,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdro
 .back{display:none;align-items:center;gap:10px;background:none;border:0;font:inherit;font-size:1rem;cursor:pointer;color:var(--leaf);padding:8px 0;margin:-8px 0 16px}
 .back span{transition:transform .2s}
 .back:hover span{transform:translateX(-4px)}
-.svc::after{content:"";width:8px;height:8px;border:solid var(--black);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 4px 0 -4px;flex:none}
+.svc::after{content:"";display:none;width:8px;height:8px;border:solid var(--black);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 4px 0 -4px;flex:none}
 .detail-body{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,3.1cqw,40px);align-items:center}
 .detail-info{align-self:center}
 /* fixed height, taller than any service's text, so the section never changes size between services */
@@ -229,6 +229,8 @@ html:has(.lightbox[open]){overflow:hidden} /* lock page scroll while a photo is 
 /* aftercare accordion: one open at a time (details[name]); smooth open where ::details-content is supported */
 :root{interpolate-size:allow-keywords}
 .aftercare{background:var(--cream)}
+.qa-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:6px 16px 6px 12px;border:1px solid var(--gold);border-radius:999px;background:var(--white);color:var(--espresso);font-size:.8rem;font-weight:600;letter-spacing:.12em}
+.qa-tag .ico{font-size:1.15rem;stroke-width:7;color:var(--gold)}
 .aftercare .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .ac-help{font-size:.92rem;color:var(--espresso);margin-top:20px}
 .ac-help a{color:var(--black);font-weight:600;white-space:nowrap}
@@ -277,6 +279,7 @@ html:has(.lightbox[open]){overflow:hidden} /* lock page scroll while a photo is 
   .detail{margin-top:28px}
   .stage:not(.viewing) .detail,.stage.viewing #svc-list{display:none}
   .back{display:inline-flex}
+  .svc::after{display:block}
   /* category tabs as a full-width segmented bar */
   #svc-list .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--cream);border:1px solid var(--warm-grey);border-radius:999px}
   #svc-list .tabs button{justify-content:center;gap:6px;border:0;background:transparent;padding:11px 4px;font-size:.9rem;color:var(--espresso);transition:background .25s,color .25s,box-shadow .25s}
@@ -341,6 +344,7 @@ html:has(.lightbox[open]){overflow:hidden} /* lock page scroll while a photo is 
   <symbol id="i-heart" viewBox="0 0 120 120"><path d="M60 102C24 76 12 58 12 40A24 24 0 0 1 60 30A24 24 0 0 1 108 40C108 58 96 76 60 102Z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 120 120"><path d="M34 14H50L58 38L46 48C52 62 58 68 72 74L82 62L106 70V86C106 96 98 106 86 104C52 98 22 68 16 34C14 22 24 14 34 14Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 120 120"><rect x="14" y="28" width="92" height="64" rx="10"/><path d="M18 34L60 66L102 34"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 120 120"><path d="M20 30C20 22 26 16 34 16H86C94 16 100 22 100 30V66C100 74 94 80 86 80H52L30 100V80H34C26 80 20 74 20 66Z"/><path d="M44 42H76M44 56H66"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
@@ -483,6 +487,7 @@ html:has(.lightbox[open]){overflow:hidden} /* lock page scroll while a photo is 
 <section class="aftercare" id="aftercare">
   <div class="wrap">
     <div class="ac-intro">
+      <span class="qa-tag" data-i="i-chat">Q&amp;A</span>
       <p class="eyebrow">Aftercare</p>
       <h2>Care for your results</h2>
       <p class="lead">A little care in the first 24 to 48 hours helps your brows, lashes and smooth skin look their best for longer.</p>
