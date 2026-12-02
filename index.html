@@ -157,8 +157,9 @@ input,select,textarea{font:inherit;font-size:.95rem;padding:11px 12px;border:1.5
 
 /* visit */
 .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.contact-links a{display:inline-flex;align-items:center;gap:8px}
-.contact-links .ico{font-size:1.15rem;stroke-width:8;color:var(--gold)}
+.contact-row>p,.contact-links p{margin:16px 0}
+.contact-links>a{display:inline-flex;align-items:center;gap:8px}
+.contact-links .ico{display:none;font-size:1.15rem;stroke-width:8;color:var(--gold)}
 .hours{width:100%;border-collapse:collapse;margin:16px 0 28px}
 .hours td{padding:10px 0;border-bottom:1px solid var(--warm-grey)}
 .hours td:last-child{text-align:right}
@@ -298,8 +299,14 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
   .perks{align-items:center}
   footer .wrap{flex-direction:column;align-items:center}
   .legal{justify-content:center}
-  .contact-links{display:flex;flex-direction:column;align-items:center;gap:10px}
+  /* phones: address left, phone + email right, Spanish line centred underneath both */
+  .contact-row{display:grid;grid-template-columns:minmax(0,max-content) auto;justify-content:center;grid-template-rows:auto 1fr;gap:8px 14px;align-items:start;margin:16px 0;text-align:left}
+  .contact-row>p{grid-row:1/3;margin:0;font-size:.82rem}
+  .contact-links{display:contents;font-size:.82rem}
+  .contact-links>a{justify-self:start}
+  .contact-links p{grid-column:1/-1;margin:10px 0 0;text-align:center;font-size:1rem}
   .contact-links .sep{display:none}
+  .contact-links .ico{display:block}
 }
 @media (max-width:860px){
   section{padding:64px 0}
@@ -608,9 +615,14 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
     <div class="contact">
       <p class="eyebrow">Visit</p>
       <h2>Find us</h2>
-      <p>245 Red Cliffs Dr, Suite 16<br>St. George, UT 84790</p>
-      <p class="contact-links"><a href="tel:+14356739200" data-i="i-phone">435-673-9200</a><span class="sep" aria-hidden="true"> · </span><a href="mailto:noorthreading.lash@gmail.com" data-i="i-mail">noorthreading.lash@gmail.com</a></p>
-      <p>¿Habla español? <a href="sms:+14356697393">435-669-7393</a></p>
+      <div class="contact-row">
+        <p>245 Red Cliffs Dr, Suite 16<br>St. George, UT 84790</p>
+        <div class="contact-links">
+          <a href="tel:+14356739200" data-i="i-phone">435-673-9200</a><span class="sep" aria-hidden="true"> · </span>
+          <a href="mailto:noorthreading.lash@gmail.com" data-i="i-mail">noorthreading.lash@gmail.com</a>
+          <p>¿Habla español? <a href="sms:+14356697393">435-669-7393</a></p>
+        </div>
+      </div>
       <!-- shortcut: hours from a third-party listing, unverified; confirm with the studio -->
       <table class="hours" id="hours" aria-label="Opening hours"></table>
     </div>
