@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDE3D8"/><stop offset="1" stop-color="#E6D3C1"/></linearGradient>
+<radialGradient id="r" cx=".72" cy=".22" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="1200" fill="url(#g)"/><rect width="1200" height="1200" fill="url(#r)"/>
+<circle cx="1000" cy="1040" r="330" fill="#fff" opacity=".18"/><circle cx="140" cy="160" r="180" fill="#fff" opacity=".12"/>
+<g transform="translate(300 270) scale(5)" color="#6B4A3A" fill="none" stroke="#6B4A3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 14C60 14 30 54 30 74A30 30 0 0 0 90 74C90 54 60 14 60 14Z"/><path d="M46 76A14 14 0 0 0 58 90"/></g>
+<text x="600" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="40" letter-spacing="10" fill="#6B4A3A" opacity=".65">SAMPLE PHOTO</text>
+</svg>
